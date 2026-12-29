@@ -61,8 +61,16 @@ python evaluate.py
 
 ## Results
 
-Category correct: 20 of 20 (100%)
-Urgency correct:  19 of 20 (95%)
+Tested on 20 sample tickets with the llama3.2 model.
+
+| | First version | After the security rule |
+|---|---|---|
+| Correct type | 100% | 100% |
+| Correct urgency | 90% | 95% |
+
+**What I changed:** the AI sometimes marked security problems as medium urgency. I added a rule in the code that makes them high every time.
+
+**Limits:** this is a small set of clear sample tickets, so real ones will be harder.
 
 ## Files
 
