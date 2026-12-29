@@ -1,0 +1,21 @@
+ticket,category,urgency
+My laptop shows a blue screen every time it starts since the last update and I can't work,software,high
+PC crashes with a blue screen after I installed a new graphics driver,software,medium
+"My desktop is completely dead, no lights or fans when I press the button, and I need it for work",hardware,high
+Laptop turns on but says no boot device found and all my files are on it,hardware,high
+My computer has been really slow lately and apps take forever to open,software,medium
+Excel freezes when I open a large file,software,medium
+Wifi keeps dropping every few minutes on my laptop,network,medium
+Nobody in the office can get on the internet,network,high
+I forgot my password and can't log in to start my shift,account,high
+My account is locked after too many tries and I can't work,account,high
+How do I change my password? It isn't urgent,account,low
+I clicked a link in a weird email and typed in my password,security,high
+A pop up says my PC has a virus and to call a phone number,security,high
+My work laptop was stolen on the train,security,high
+The printer has a paper jam and I can't get it out,hardware,medium
+One of the keys on my keyboard sticks sometimes,hardware,low
+My second monitor flickers now and then,hardware,medium
+Can you help me change my desktop background?,software,low
+The battery on my laptop looks swollen,hardware,high
+The register's receipt printer stopped working and we can't ring anyone up,hardware,high
