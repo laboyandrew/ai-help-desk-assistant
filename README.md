@@ -1,84 +1,32 @@
 # AI Help Desk Assistant
 
-Three AI steps work together to sort an IT support ticket, find a fix, and check the answer. A person always makes the final call.
+I fix computers on the side, so I made this to learn how to get a few AI steps working together on something I actually know.
 
-## How It Works
+You type in a tech problem. It figures out what kind of issue it is and how urgent, looks for a matching guide, writes a reply, then double checks that reply against the guide. Nothing counts as approved until you say so, and it all gets saved to a SQLite database.
 
-```
-New ticket
-    ↓
-AI 1: sorts it by type and urgency
-    ↓
-Search: finds matching troubleshooting guides
-    ↓
-AI 2: writes a reply using one guide
-    ↓
-AI 3: checks the reply against the guide
-    ↓
-A person approves it or escalates it
-    ↓
-Saved to a SQL database
-```
+It runs locally with Ollama, so it's free and tickets don't leave your computer. I run it on a GTX 1650 Super. The first ticket is slow while the model loads.
 
-## Safety Rules
+## Running it
 
-* Security tickets always go to a person.
-* If no guide matches, the ticket is escalated.
-* The AI runs on your own computer, so tickets stay private.
-
-## Built With
-
-Python, SQLite, and Ollama. No extra Python packages are needed.
-
-## How to Run
-
-1. Install [Python](https://www.python.org/downloads/) 3.10 or newer and [Ollama](https://ollama.com/download).
-2. Download the AI model:
+Install Python 3.10+ and [Ollama](https://ollama.com/download), then:
 
 ```
 ollama pull llama3.2
-```
-
-3. Start the assistant from this folder:
-
-```
 python main.py
 ```
 
-## Testing
+`python evaluate.py` runs the 20 sample tickets and prints the score.
 
-Test the workflow (Ollama is not needed):
+## How it's doing
 
-```
-python -m unittest discover tests
-```
+It got the type right on all 20 sample tickets. Urgency started at 18 out of 20.
 
-Measure how well AI 1 sorts the 20 sample tickets:
+I typed in a ticket about clicking a link in a weird email and entering a password, and it called that medium urgency. That should be high, so I added a rule that makes every security ticket high no matter what the model says. Now it's 19 out of 20.
 
-```
-python evaluate.py
-```
+The sample tickets are pretty clean, so messy real ones would probably score lower.
 
-## Results
+## Next
 
-Tested on 20 sample tickets with the llama3.2 model.
-
-| | First version | After the security rule |
-|---|---|---|
-| Correct type | 100% | 100% |
-| Correct urgency | 90% | 95% |
-
-**What I changed:** the AI sometimes marked security problems as medium urgency. I added a rule in the code that makes them high every time.
-
-**Limits:** this is a small set of clear sample tickets, so real ones will be harder.
-
-## Files
-
-| File | What it does |
-|---|---|
-| `main.py` | Takes tickets and asks a person to decide |
-| `agents.py` | The three AI steps and the order they run in |
-| `guides.py` | Searches the troubleshooting guides |
-| `llm.py` | Talks to the AI model |
-| `database.py` | Saves tickets and decisions |
-| `evaluate.py` | Measures accuracy |
+* Add tickets from repairs I've done
+* Write more guides
+* Find the last urgency miss
