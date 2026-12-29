@@ -15,7 +15,7 @@ def shape(**fields):
 
 def sort_ticket(ticket):
     """AI 1: decide what kind of problem it is and how urgent it is."""
-    return llm.ask(
+    answer = llm.ask(
         "You sort IT help desk tickets.\n"
         "hardware: a physical part, a screen, a printer, or a PC that won't turn on.\n"
         "software: Windows, apps, drivers, updates, or blue screens.\n"
@@ -29,6 +29,9 @@ def sort_ticket(ticket):
               urgency={"type": "string", "enum": URGENCIES}),
     )
 
+    if answer["category"] == "security":
+        answer["urgency"] = "high"
+    return answer
 
 def find_fix(ticket, options):
     """AI 2: pick the best guide and write a reply using only that guide."""
