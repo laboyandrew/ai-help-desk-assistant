@@ -61,7 +61,8 @@ python evaluate.py
 
 ## Results
 
-Not measured yet.
+Category correct: 20 of 20 (100%)
+Urgency correct:  19 of 20 (95%)
 
 ## Files
 
